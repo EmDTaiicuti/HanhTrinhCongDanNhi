@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hành trình công dân nhí</title>
+<meta name="claude:search" content="Trò chơi chọn cách ứng xử cho học sinh lớp 4. Người chơi đọc 8 tình huống ở trường, ở nhà và trên mạng, chọn cách xử lý, xem giải thích rồi nhận sao. Giao diện màu xanh ngọc và vàng, nút bấm lớn, chạy trên máy tính, máy tính bảng và điện thoại. Cũng gọi là quiz tình huống, game kỹ năng sống.">
+<style>
+:root{--teal:#0e7c86;--teal-d:#095c64;--sun:#ffc93c;--coral:#e8575a;--mint:#e6f5f3;--ink:#1d2b2e;--ok:#1f9d55;--bad:#d64545;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--mint:#12282a;--ink:#eef6f6;--card:#1b3436;--teal:#33b3bf;--teal-d:#7fd6dd}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--mint);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:720px;padding:18px 16px 40px}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{font-weight:800;font-size:18px;color:var(--teal-d)}
+.stars{font-size:18px;font-weight:700}
+.bar{height:10px;background:rgba(14,124,134,.18);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}
+.card{background:var(--card);border-radius:20px;padding:22px 20px;box-shadow:0 4px 16px rgba(9,92,100,.12)}
+.scene{font-size:64px;line-height:1;text-align:center;margin:4px 0 10px}
+.tag{display:inline-block;background:var(--sun);color:#3a2c00;font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+h1{font-size:28px;margin:6px 0 10px;line-height:1.2}
+h2{font-size:21px;margin:0 0 6px;line-height:1.35}
+p{font-size:18px;line-height:1.55;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;font-size:18px;line-height:1.4;padding:14px 16px;margin-top:12px;border-radius:14px;border:2px solid var(--teal);background:transparent;color:var(--ink);min-height:56px}
+.opt:hover:not(:disabled){background:rgba(14,124,134,.1)}
+.opt.right{border-color:var(--ok);background:rgba(31,157,85,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(214,69,69,.13)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:18px;line-height:1.5}
+.fb.good{background:rgba(31,157,85,.15)}
+.fb.no{background:rgba(214,69,69,.13)}
+.fb b{display:block;margin-bottom:4px}
+.go{display:block;margin:18px auto 0;background:var(--teal);color:#fff;border:0;border-radius:99px;padding:14px 34px;font-size:19px;font-weight:700;min-height:52px}
+.go:hover{background:var(--teal-d)}
+.big{font-size:44px;text-align:center;margin:8px 0}
+.rules{padding-left:20px;font-size:18px;line-height:1.6}
+.hide{display:none}
+.steps{display:flex;gap:8px;margin:14px 0}
+.steps div{flex:1;text-align:center;background:var(--mint);border-radius:14px;padding:10px 4px;font-weight:700;font-size:16px}
+</style>
+
+<div id="start" class="card">
+  <div class="scene">🧒🌟</div>
+  <h1>Hành trình công dân nhí</h1>
+  <p>Em sẽ gặp 8 tình huống ở trường, ở nhà và trên mạng. Mỗi tình huống có 3 cách xử lý. Em chọn cách mà em thấy văn minh nhất nhé.</p>
+  <div class="steps"><div>✋ Dừng lại</div><div>💭 Nghĩ</div><div>👉 Chọn</div></div>
+  <p>Chọn đúng được 1 sao. Chọn chưa đúng thì đọc lời giải thích để lần sau làm tốt hơn.</p>
+  <button class="go" id="btnStart">Bắt đầu</button>
+</div>
+
+<div id="play" class="hide">
+  <div class="top"><span class="brand">Công dân nhí</span><span class="stars" id="stars">⭐ 0</span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="card">
+    <span class="tag" id="tag"></span>
+    <div class="scene" id="scene"></div>
+    <h2 id="q"></h2>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide" role="status" aria-live="polite"></div>
+    <button class="go hide" id="next">Câu tiếp theo</button>
+  </div>
+</div>
+
+<div id="end" class="card hide">
+  <div class="big" id="medal"></div>
+  <h1 id="endTitle"></h1>
+  <p id="endText"></p>
+  <h2>5 điều em nhớ</h2>
+  <ol class="rules">
+    <li>Xếp hàng, chờ đến lượt.</li>
+    <li>Nói lời cảm ơn, xin lỗi, xin phép đúng lúc.</li>
+    <li>Không đùa cợt, đăng ảnh bạn khi chưa được bạn đồng ý.</li>
+    <li>Gặp điều lạ trên mạng thì tắt đi và nói với người lớn.</li>
+    <li>Không đưa tên, địa chỉ, số điện thoại cho người lạ.</li>
+  </ol>
+  <button class="go" id="again">Chơi lại</button>
+</div>
+
+<script>
+var Q=[
+{tag:"Ở trường",scene:"🥤🧒🧒🧒",q:"Giờ ra chơi, hàng mua nước ở căng-tin rất dài. Nam đến sau nhưng chen lên đứng trước em. Em làm gì?",
+ o:[["Kéo Nam ra khỏi hàng và quát to.",0,"Quát và kéo bạn dễ gây xô xát. Nam có thể giận và không chịu nghe."],
+    ["Nhắc nhẹ: “Bạn ơi, hàng bắt đầu từ phía sau, bạn xếp hàng giúp mình nhé.”",1,"Em nói nhẹ nhàng, rõ việc cần làm. Bạn dễ nghe theo hơn."],
+    ["Em cũng chen lên đứng trước Nam.",0,"Bạn làm sai mà em làm theo thì cả hàng sẽ lộn xộn."]]},
+{tag:"Ở trường",scene:"✏️💥🎒",q:"Em chạy vội và va vào Lan làm rơi hộp bút xuống đất. Em làm gì?",
+ o:[["Chạy tiếp vì sợ trễ giờ.",0,"Bỏ đi khi làm phiền bạn là thiếu tôn trọng, dù em không cố ý."],
+    ["Nhặt giúp bạn và nói: “Mình xin lỗi, mình không cố ý.”",1,"Em nhận lỗi và giúp bạn ngay. Lời xin lỗi kèm việc làm thật sự có giá trị."],
+    ["Bảo Lan đi đứng cho cẩn thận.",0,"Đổ lỗi cho bạn khi chính em va vào bạn thì chưa công bằng."]]},
+{tag:"Ở trường",scene:"🙋📚🧑‍🏫",q:"Bạn Mai đang trả lời câu hỏi của cô. Em biết đáp án và rất muốn nói. Em làm gì?",
+ o:[["Nói chen vào ngay để cô nghe thấy mình.",0,"Nói chen làm bạn mất mạch và thiếu tôn trọng người đang nói."],
+    ["Giơ tay, chờ bạn nói xong và chờ cô mời.",1,"Biết lắng nghe và chờ đến lượt là cách ứng xử văn minh trong lớp."],
+    ["Thì thầm đáp án cho bạn bên cạnh.",0,"Nói chuyện riêng làm cả lớp mất tập trung, và bạn Mai chưa kịp tự nghĩ."]]},
+{tag:"Dùng thiết bị",scene:"📱😮",q:"Bạn Bình để máy tính bảng trên bàn rồi ra ngoài lấy nước. Em muốn chơi thử một chút. Em làm gì?",
+ o:[["Cầm lên chơi, bạn về thì trả.",0,"Dùng đồ của bạn khi chưa xin phép là chưa tôn trọng bạn."],
+    ["Chờ bạn về, xin phép: “Mình mượn một lát được không?”",1,"Xin phép trước rồi mới dùng. Bạn đồng ý thì em dùng, bạn từ chối thì em chấp nhận."],
+    ["Mở xem bạn lưu gì trong máy.",0,"Tự ý xem máy của bạn là xâm phạm sự riêng tư."]]},
+{tag:"Trên mạng",scene:"💬📸😂",q:"Trong nhóm chat của lớp, có bạn đăng ảnh Hùng ngủ gật kèm lời trêu. Nhiều bạn thả biểu tượng cười. Em làm gì?",
+ o:[["Thả cười và chia sẻ ảnh cho vui.",0,"Chia sẻ ảnh làm Hùng xấu hổ và ảnh lan rất nhanh. Trêu bạn trên mạng cũng là bắt nạt."],
+    ["Lướt qua, không làm gì.",0,"Im lặng thì bạn Hùng vẫn bị tổn thương. Em có thể làm gì đó nhẹ nhàng hơn."],
+    ["Không thả cười. Nhắn riêng nhờ bạn gỡ ảnh, và báo cô hoặc bố mẹ nếu bạn không gỡ.",1,"Em không tiếp tay, lại giúp Hùng. Báo người lớn là cách làm an toàn."]]},
+{tag:"Trên mạng",scene:"👵📹💻",q:"Em đang gọi video với bà. Em vừa nghe bà nói vừa nhìn vào trò chơi trên điện thoại. Em làm gì?",
+ o:[["Vẫn chơi, thỉnh thoảng “dạ” một tiếng.",0,"Bà sẽ cảm thấy em không quan tâm. Gọi video cũng cần nhìn và lắng nghe như nói chuyện trực tiếp."],
+    ["Tắt trò chơi, nhìn vào màn hình, chào bà và kể chuyện hôm nay.",1,"Em dành sự chú ý cho người đang nói chuyện với mình. Bà sẽ rất vui."],
+    ["Tắt hình rồi chơi tiếp, chỉ để tiếng.",0,"Như vậy bà không thấy em, và em vẫn chưa chú ý đến bà."]]},
+{tag:"Trên mạng",scene:"🎁⚠️💻",q:"Đang xem video, màn hình hiện: “Chúc mừng! Em trúng quà. Nhập tên, địa chỉ, số điện thoại để nhận.” Em làm gì?",
+ o:[["Nhập thông tin để nhận quà.",0,"Đây thường là trò lừa đảo. Thông tin cá nhân của em có thể bị lấy mất."],
+    ["Bấm thử vào xem có gì.",0,"Bấm vào đường dẫn lạ có thể làm hỏng máy hoặc dẫn tới trang xấu."],
+    ["Không nhập gì, tắt cửa sổ đi và kể cho bố mẹ hoặc cô giáo.",1,"Đúng rồi. Không đưa thông tin cá nhân cho người lạ, và nói với người lớn khi gặp điều lạ."]]},
+{tag:"Trên mạng",scene:"🤳👫",q:"Em chụp được tấm ảnh vui của em và bạn Trang ở sân trường. Em định đăng lên trang cá nhân của bố mẹ. Em làm gì trước?",
+ o:[["Đăng luôn, ảnh đẹp mà.",0,"Ảnh có hình bạn thì cần hỏi ý bạn. Bạn có thể không muốn mọi người nhìn thấy."],
+    ["Hỏi Trang có đồng ý không, và hỏi bố mẹ trước khi đăng.",1,"Em tôn trọng bạn và nhờ người lớn kiểm tra. Hình ảnh đã lên mạng rất khó xóa hết."],
+    ["Đăng nhưng che mặt Trang bằng biểu tượng.",0,"Che mặt vẫn chưa đủ. Em vẫn cần hỏi Trang trước."]]}
+];
+var i=0,score=0,locked=false;
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function show(id){["start","play","end"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function render(){
+  var d=Q[i];locked=false;
+  $("tag").textContent="Tình huống "+(i+1)+"/"+Q.length+" · "+d.tag;
+  $("scene").textContent=d.scene;$("q").textContent=d.q;
+  $("prog").style.width=(i/Q.length*100)+"%";$("stars").textContent="⭐ "+score;
+  var box=$("opts");box.innerHTML="";
+  shuffle(d.o).forEach(function(o){
+    var b=document.createElement("button");b.className="opt";b.textContent=o[0];
+    b.onclick=function(){pick(b,o)};box.appendChild(b);
+  });
+  $("fb").className="fb hide";$("next").classList.add("hide");
+  $("next").textContent=(i===Q.length-1)?"Xem kết quả":"Câu tiếp theo";
+}
+function pick(btn,o){
+  if(locked)return;locked=true;
+  var all=document.querySelectorAll(".opt");
+  all.forEach(function(b){b.disabled=true});
+  var fb=$("fb");
+  if(o[1]){score++;btn.classList.add("right");fb.className="fb good";fb.innerHTML="<b>Chọn đúng rồi, em được 1 sao!</b>"+o[2]}
+  else{btn.classList.add("wrong");fb.className="fb no";
+    var best=Q[i].o.filter(function(x){return x[1]})[0];
+    all.forEach(function(b){if(b.textContent===best[0])b.classList.add("right")});
+    fb.innerHTML="<b>Chưa phù hợp.</b>"+o[2]+"<br><b style='margin-top:8px'>Cách tốt hơn:</b>"+best[2]}
+  $("stars").textContent="⭐ "+score;
+  $("next").classList.remove("hide");
+}
+$("btnStart").onclick=function(){i=0;score=0;show("play");render()};
+$("next").onclick=function(){
+  i++;
+  if(i>=Q.length){
+    $("prog").style.width="100%";show("end");
+    var m,t,x;
+    if(score>=7){m="🏆";t="Công dân nhí văn minh";x="Em được "+score+"/"+Q.length+" sao. Em biết dừng lại, nghĩ rồi mới chọn. Hãy làm như vậy cả ở lớp, ở nhà và trên mạng."}
+    else if(score>=5){m="🥈";t="Em làm khá tốt";x="Em được "+score+"/"+Q.length+" sao. Em chơi lại để xem những tình huống chưa đúng nhé."}
+    else{m="🌱";t="Em đang tiến bộ";x="Em được "+score+"/"+Q.length+" sao. Không sao cả. Em đọc lại các lời giải thích rồi chơi thêm một lần nữa nhé."}
+    $("medal").textContent=m;$("endTitle").textContent=t;$("endText").textContent=x;
+  }else render();
+};
+$("again").onclick=function(){show("start")};
+</script>
+</main>
+</body>
+</html>
